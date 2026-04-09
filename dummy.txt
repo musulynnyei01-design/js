@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Form Validation</title>
+  <style>
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Simple Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+<label for="name">Name:</label><br>
+<input type="text" id="name" name="name" required><br><br>
+
+<label for="email">Email:</label><br>
+input type="email" id="email" name="email" required><br><br>
+
+<label for="Password">Password:</label><br>
+input type="password" id="password" name="password" required><br><br>
+
+<input type="submit">Sumbit</input>
+<button type="submit">Submit</button>
+</form>
+
+<script>
+function validateForm() {
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+
+  let valid = true;
+
+  // Clear old errors
+  document.getElementById("nameError").innerText = "";
+  document.getElementById("emailError").innerText = "";
+  document.getElementById("passError").innerText = "";
+
+  // Name check
+  if (name === "") {
+    document.getElementById("nameError").innerText = "Name cannot be empty";
+    valid = false;
+  }
+
+  // Email check
+  if (email === "") {
+    document.getElementById("emailError").innerText = "Email cannot be empty";
+    valid = false;
+  }
+
+  // Password check
+  if (password === "") {
+    document.getElementById("passError").innerText = "Password cannot be empty";
+    valid = false;
+  } else if (password.length < 6) {
+    document.getElementById("passError").innerText = "Password must be at least 6 characters";
+    valid = false;
+  }
+
+  return valid;
+}
+</script>
+
+</body>
+</html>

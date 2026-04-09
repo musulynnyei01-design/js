@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Document</title>
+</head>
+<body>
+    <input type="text" id="username" placeholder="Enter name">
+  <button onclick="saveValue()">Save</button>
+  <button onclick="getValue()">Get</button>
+  <button onclick="deleteValue()">Delete</button>
+
+  <script>
+    function saveValue() {
+      try {
+        const value = document.getElementById("username").value;
+        localStorage.setItem("username", value);
+        console.log("Saved:", value);
+      } catch (error) {
+        console.error("Error saving:", error);
+      }
+    }
+
+    function getValue() {
+      try {
+        const value = localStorage.getItem("username");
+        console.log("Retrieved:", value);
+      } catch (error) {
+        console.error("Error retrieving:", error);
+      }
+    }
+
+    function deleteValue() {
+      try {
+        localStorage.removeItem("username");
+        console.log("Deleted value");
+      } catch (error) {
+        console.error("Error deleting:", error);
+      }
+    }
+  </script>
+</body>
+</html>
+
